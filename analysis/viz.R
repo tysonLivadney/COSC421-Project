@@ -602,7 +602,7 @@ if (sys.nframe() == 0) {
   args <- commandArgs(trailingOnly = TRUE)
   flag <- which(args == "--program")
   programs <- args[flag + 1]
-  subjects <- toupper(args[-c(flag, flag + 1)])
+  subjects <- toupper(if (length(flag)) args[-c(flag, flag + 1)] else args)
   if (anyNA(programs) || !length(c(subjects, programs))) {
     stop('Usage: Rscript analysis/viz.R [SUBJECT ...] [--program "NAME" ...]\n',
          '  e.g. Rscript analysis/viz.R COSC --program "Computer Science (B.Sc.)"')
